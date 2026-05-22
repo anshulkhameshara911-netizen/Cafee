@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Lumière Café",
+  "description": "A premium, futuristic luxury cafe experience featuring cinematic visuals, interactive menus, AI-powered assistance, and a sophisticated digital loyalty program.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": []
+}

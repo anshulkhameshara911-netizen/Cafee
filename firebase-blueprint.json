@@ -1,0 +1,47 @@
+{
+  "entities": {
+    "Booking": {
+      "title": "Booking",
+      "description": "A booking request for the cafe.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "description": "Full name of the guest." },
+        "email": { "type": "string", "format": "email" },
+        "guests": { "type": "string", "description": "Number of guests." },
+        "date": { "type": "string", "format": "date" },
+        "time": { "type": "string", "format": "time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] }
+      },
+      "required": ["fullName", "email", "guests", "date", "time"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A cafe order.",
+      "type": "object",
+      "properties": {
+        "items": { "type": "array", "description": "List of cart items." },
+        "total": { "type": "number" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "type": { "type": "string", "enum": ["takeaway", "delivery", "dine-in"] },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "online"] },
+        "status": { "type": "string", "enum": ["pending", "preparing", "ready", "delivered", "cancelled"] },
+        "createdAt": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["items", "total", "customerName", "customerPhone", "type", "paymentMethod", "status"]
+    }
+  },
+  "firestore": {
+    "bookings": {
+      "schema": "Booking",
+      "description": "Collection of cafe booking requests."
+    },
+    "orders": {
+      "schema": "Order",
+      "description": "Collection of cafe orders."
+    }
+  }
+}
